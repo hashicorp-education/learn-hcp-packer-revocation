@@ -19,10 +19,11 @@ source "amazon-ebs" "west" {
   }
 }
 
+hcp_packer_registry {
+  bucket_name = "learn-revocation-parent-us-west-2"
+}
+
 build {
-  hcp_packer_registry {
-    bucket_name = "learn-revocation-parent-us-west-2"
-  }
   sources = [
     "source.amazon-ebs.west"
   ]
