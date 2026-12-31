@@ -46,10 +46,11 @@ source "amazon-ebs" "child-west" {
   }
 }
 
+hcp_packer_registry {
+  bucket_name = "learn-revocation-child"
+}
+
 build {
-  hcp_packer_registry {
-    bucket_name = "learn-revocation-child"
-  }
   sources = [
     "source.amazon-ebs.child-east",
     "source.amazon-ebs.child-west"
